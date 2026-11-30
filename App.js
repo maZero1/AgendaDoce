@@ -1,20 +1,21 @@
+import './src/config/calendario';
+import { NavigationContainer } from '@react-navigation/native';
 import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import { useEffect } from 'react'; // NOVO
+import { prepararNotificacoes, reagendarTodas } from './src/notifications/notificacoes'; // NOVO
+import RootNavigator from './src/navigation/RootNavigator';
 
 export default function App() {
+  useEffect(() => {
+    prepararNotificacoes()
+      .then(() => reagendarTodas())
+      .catch((erro) => console.warn('Notificações indisponíveis:', erro));
+  }, []);
+
   return (
-    <View style={styles.container}>
-      <Text>Open up App.js to start working on your app!</Text>
+    <NavigationContainer>
+      <RootNavigator />
       <StatusBar style="auto" />
-    </View>
+    </NavigationContainer>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});
