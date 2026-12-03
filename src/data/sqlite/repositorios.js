@@ -1,21 +1,31 @@
-import { gerarId } from '../gerarId';
 import { clientesIniciais, pedidosIniciais, produtosIniciais } from '../memoria/dadosIniciais';
+import { gerarId } from '../gerarId';
 import { abrirBanco } from './banco';
 
 const SEMEAR_EXEMPLOS = true;
 
 const CAMPOS = {
-  clientes: [['id', 'id'], ['nome', 'nome'], ['telefone', 'telefone']],
+  clientes: [
+    ['id', 'id'],
+    ['nome', 'nome'],
+    ['telefone', 'telefone'],
+  ],
   produtos: [
-    ['id', 'id'], ['nome', 'nome'], ['precoCentavos', 'preco_centavos'],
-    ['custoCentavos', 'custo_centavos'], ['unidade', 'unidade'],
+    ['id', 'id'],
+    ['nome', 'nome'],
+    ['precoCentavos', 'preco_centavos'],
+    ['custoCentavos', 'custo_centavos'],
+    ['unidade', 'unidade'],
   ],
 };
 
 function gravar(db, tabela, registro) {
   const campos = CAMPOS[tabela];
   const colunas = campos.map(([, coluna]) => coluna);
-  const atualizacoes = colunas.filter((coluna) => coluna !== 'id').map((coluna) => `${coluna} = excluded.${coluna}`);
+  const atualizacoes = colunas
+    .filter((coluna) => coluna !== 'id')
+    .map((coluna) => `${coluna} = excluded.${coluna}`);
+
   return db.runAsync(
     `INSERT INTO ${tabela} (${colunas.join(', ')}) VALUES (${colunas.map(() => '?').join(', ')})
      ON CONFLICT(id) DO UPDATE SET ${atualizacoes.join(', ')}`,
@@ -25,7 +35,8 @@ function gravar(db, tabela, registro) {
 
 function criarCrud(abrir, tabela) {
   const campos = CAMPOS[tabela];
-  const deLinha = (linha) => Object.fromEntries(campos.map(([propriedade, coluna]) => [propriedade, linha[coluna]]));
+  const deLinha = (linha) =>
+    Object.fromEntries(campos.map(([propriedade, coluna]) => [propriedade, linha[coluna]]));
 
   return {
     async listar() {
@@ -50,7 +61,6 @@ function criarCrud(abrir, tabela) {
   };
 }
 
-
 async function gravarPedido(db, pedido) {
   await db.withTransactionAsync(async () => {
     await db.runAsync(
@@ -59,15 +69,25 @@ async function gravarPedido(db, pedido) {
        ON CONFLICT(id) DO UPDATE SET cliente_id = excluded.cliente_id, data_retirada = excluded.data_retirada,
          hora_retirada = excluded.hora_retirada, observacoes = excluded.observacoes,
          forma_pagamento = excluded.forma_pagamento, valor_pago_centavos = excluded.valor_pago_centavos`,
-      pedido.id, pedido.clienteId, pedido.dataRetirada, pedido.horaRetirada,
-      pedido.observacoes, pedido.formaPagamento, pedido.valorPagoCentavos
+      pedido.id,
+      pedido.clienteId,
+      pedido.dataRetirada,
+      pedido.horaRetirada,
+      pedido.observacoes,
+      pedido.formaPagamento,
+      pedido.valorPagoCentavos
     );
     await db.runAsync('DELETE FROM itens_pedido WHERE pedido_id = ?', pedido.id);
     for (const item of pedido.itens) {
       await db.runAsync(
         `INSERT INTO itens_pedido (pedido_id, produto_id, nome, quantidade, preco_unitario_centavos, custo_unitario_centavos)
          VALUES (?, ?, ?, ?, ?, ?)`,
-        pedido.id, item.produtoId, item.nome, item.quantidade, item.precoUnitarioCentavos, item.custoUnitarioCentavos
+        pedido.id,
+        item.produtoId,
+        item.nome,
+        item.quantidade,
+        item.precoUnitarioCentavos,
+        item.custoUnitarioCentavos
       );
     }
   });
@@ -134,7 +154,7 @@ function criarRepositorioPedidos(abrir) {
     },
     async excluir(id) {
       const db = await abrir();
-      await db.runAsync('DELETE FROM pedidos WHERE id = ?', id); 
+      await db.runAsync('DELETE FROM pedidos WHERE id = ?', id);
     },
   };
 }

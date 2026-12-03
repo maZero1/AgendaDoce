@@ -1,16 +1,13 @@
-import { Text, TextInput, View } from 'react-native';
-import { cores } from '../theme';
+import { Pressable, Text, View } from 'react-native';
 import { estilosCampo as e } from './estilosComuns';
 
-export default function Campo({ rotulo, ...props }) {
+export default function CampoToque({ rotulo, texto, placeholder, aoPressionar }) {
   return (
     <View style={e.grupo}>
       {rotulo ? <Text style={e.rotulo}>{rotulo}</Text> : null}
-      <TextInput
-        placeholderTextColor={cores.textoSuave}
-        style={[e.caixa, props.multiline && { minHeight: 80, textAlignVertical: 'top' }]}
-        {...props}
-      />
+      <Pressable style={e.caixa} onPress={aoPressionar}>
+        <Text style={texto ? e.texto : e.placeholder}>{texto || placeholder}</Text>
+      </Pressable>
     </View>
   );
 }

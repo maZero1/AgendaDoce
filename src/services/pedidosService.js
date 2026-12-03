@@ -1,6 +1,5 @@
 import { repositorios } from '../data';
 import { validarPedido } from '../domain/pedido';
-
 import { cancelarNotificacoesDoPedido, sincronizarNotificacoesDoPedido } from '../notifications/notificacoes';
 
 async function tentar(acao) {
@@ -27,5 +26,5 @@ export async function salvarPedido(pedido) {
 
 export async function excluirPedido(id) {
   await repositorios.pedidos.excluir(id);
-  await tentar(() => cancelarNotificacoesDoPedido(id)); // NOVO
+  await tentar(() => cancelarNotificacoesDoPedido(id));
 }

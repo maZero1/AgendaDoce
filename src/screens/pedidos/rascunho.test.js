@@ -8,14 +8,14 @@ test('converte os textos do formulário em um pedido válido', () => {
     ...rascunhoInicial('2026-12-05'),
     clienteId: 'c1',
     hora: '15:30',
-    pagoTexto: '10,00',
+    pagoTexto: '5,00',
     formaPagamento: 'pix',
     itens: [{ ...novoItemDeProduto(produto), quantidadeTexto: '2,5' }],
   };
   const pedido = montarPedido(rascunho);
 
   expect(pedido.itens[0]).toMatchObject({ quantidade: 2.5, precoUnitarioCentavos: 250, custoUnitarioCentavos: 90 });
-  expect(pedido).toMatchObject({ horaRetirada: '15:30', valorPagoCentavos: 1000 });
+  expect(pedido).toMatchObject({ horaRetirada: '15:30', valorPagoCentavos: 500 });
   expect(validarPedido(pedido)).toEqual([]);
 });
 

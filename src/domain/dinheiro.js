@@ -1,11 +1,6 @@
-/**
- * @param {string} texto
- * @returns {number|null}
- */
 export function reaisParaCentavos(texto) {
   if (typeof texto !== 'string') return null;
 
-  // Tira "R$" e espaços
   let limpo = texto.replace(/R\$/gi, '').replace(/\s/g, '');
   if (limpo === '') return null;
 
@@ -18,10 +13,6 @@ export function reaisParaCentavos(texto) {
   return Math.round(Number(limpo) * 100);
 }
 
-/**
- * @param {number} centavos
- * @returns {string}
- */
 export function formatarCentavos(centavos) {
   const negativo = centavos < 0;
   const absoluto = Math.abs(Math.round(centavos));

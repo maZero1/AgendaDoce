@@ -1,13 +1,6 @@
-
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
-import {
-  CalendarDays,
-  CakeSlice,
-  Users,
-  Wallet
-} from 'lucide-react-native';
-
-import AgendaScreen from '../screens/agenda/agendaScreen';
+import { CakeSlice, CalendarDays, Users, Wallet } from 'lucide-react-native';
+import AgendaScreen from '../screens/agenda/AgendaScreen';
 import ClientesScreen from '../screens/clientes/ClientesScreen';
 import FinanceiroScreen from '../screens/financeiro/FinanceiroScreen';
 import ProdutosScreen from '../screens/produtos/ProdutosScreen';
@@ -21,13 +14,9 @@ export default function AbasNavigator() {
       screenOptions={{
         tabBarActiveTintColor: cores.primaria,
         tabBarInactiveTintColor: '#8A8A8A',
-        tabBarShowLabel: true,
-        tabBarLabelStyle: {
-          fontSize: 12,
-          fontWeight: '500',
-        },
+        tabBarLabelStyle: { fontSize: 12, fontWeight: '500' },
         tabBarStyle: {
-          backgroundColor: '#FFFFFF',
+          backgroundColor: cores.superficie,
           borderTopColor: '#EAEAEA',
           elevation: 0,
           height: 65,
@@ -39,41 +28,22 @@ export default function AbasNavigator() {
       <Aba.Screen
         name="Agenda"
         component={AgendaScreen}
-        options={{
-          tabBarIcon: ({ color, size }) => (
-            <CalendarDays color={color} size={size} />
-          ),
-        }}
+        options={{ tabBarIcon: ({ color, size }) => <CalendarDays color={color} size={size} /> }}
       />
-
       <Aba.Screen
         name="Produtos"
         component={ProdutosScreen}
-        options={{
-          tabBarIcon: ({ color, size }) => (
-            <CakeSlice color={color} size={size} />
-          ),
-        }}
+        options={{ tabBarIcon: ({ color, size }) => <CakeSlice color={color} size={size} /> }}
       />
-
       <Aba.Screen
         name="Clientes"
         component={ClientesScreen}
-        options={{
-          tabBarIcon: ({ color, size }) => (
-            <Users color={color} size={size} />
-          ),
-        }}
+        options={{ tabBarIcon: ({ color, size }) => <Users color={color} size={size} /> }}
       />
-
       <Aba.Screen
         name="Financeiro"
         component={FinanceiroScreen}
-        options={{
-          tabBarIcon: ({ color, size }) => (
-            <Wallet color={color} size={size} />
-          ),
-        }}
+        options={{ tabBarIcon: ({ color, size }) => <Wallet color={color} size={size} /> }}
       />
     </Aba.Navigator>
   );

@@ -12,7 +12,7 @@ export const produtosIniciais = [
   { id: 'p1', nome: 'Brigadeiro', precoCentavos: 250, custoCentavos: 90, unidade: 'un' },
   { id: 'p2', nome: 'Beijinho', precoCentavos: 250, custoCentavos: 85, unidade: 'un' },
   { id: 'p3', nome: 'Bolo de chocolate', precoCentavos: 6500, custoCentavos: 2200, unidade: 'kg' },
-  { id: 'p4', nome: 'Pastelão', precoCentavos: 1200, custoCentavos: null, unidade: 'un' }, // sem custo
+  { id: 'p4', nome: 'Pastelão', precoCentavos: 1200, custoCentavos: null, unidade: 'un' },
 ];
 
 export const pedidosIniciais = [
